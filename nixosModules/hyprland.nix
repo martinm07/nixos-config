@@ -1,7 +1,7 @@
 {
   config,
   pkgs,
-  nixpkgsUnstable,
+  pkgsUnstable,
   inputs,
   ...
 }: {
@@ -51,7 +51,7 @@
 
   environment.systemPackages = with pkgs; [
     ### ESSENTIAL DESKTOP FEATURES
-    nixpkgsUnstable.legacyPackages.x86_64-linux.ironbar # Status bar
+    pkgsUnstable.ironbar # Status bar
     wpaperd # Wallpaper manager
     swaynotificationcenter # SwayNC (notification manager that should also work with Hyprland)
     libnotify # Package that dunst depends on (TODO: Does SwayNC depend on it?)
@@ -81,7 +81,7 @@
     atril # Document viewing & printing
     grim # Screenshot tool- makes screenshot from given area
     slurp # Allows to visually select area of screen (for grim)
-    # nixpkgsUnstable.legacyPackages.x86_64-linux.wayscriber # Screen annotation tool
+    # pkgsUnstable.wayscriber # Screen annotation tool
 
     ### SETTINGS APPS
     pwvucontrol # Small audio controller/manager application

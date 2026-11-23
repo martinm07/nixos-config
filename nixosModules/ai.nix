@@ -1,7 +1,7 @@
 {
   config,
   pkgs,
-  nixpkgsUnstable,
+  pkgsUnstable,
   lib,
   ...
 }:
@@ -28,7 +28,7 @@ in {
         # loadModels = ["gemma4:26b" "gemma4:31b"];
 
         # Point the service directly to your unstable rocm-enabled package
-        package = nixpkgsUnstable.legacyPackages.x86_64-linux.ollama-rocm;
+        package = pkgsUnstable.ollama-rocm;
 
         # Tell ROCm precisely what GPU architecture family to emulate for Tensile/rocBLAS matrix math
         rocmOverrideGfx = "11.0.0";
@@ -45,7 +45,7 @@ in {
         enable = true;
         # package = pkgs.llama-cpp-vulkan;
         # package = (pkgs.llama-cpp.override { cudaSupport = true; })
-        package = nixpkgsUnstable.legacyPackages.x86_64-linux.llama-cpp-vulkan;
+        package = pkgsUnstable.llama-cpp-vulkan;
 
         extraFlags = [
           # 262144 / 2 = 131071 (2^17) i.e. 128k token window size per slot, given there are two slots (--parallel 2)
@@ -145,7 +145,7 @@ in {
         };
       };
 
-      environment.systemPackages = [nixpkgsUnstable.legacyPackages.x86_64-linux.pkgs.llama-cpp-vulkan];
+      environment.systemPackages = [pkgsUnstable.pkgs.llama-cpp-vulkan];
     })
 
     (mkIf cfg.iGPUDisplay {

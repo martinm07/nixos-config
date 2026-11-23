@@ -1,7 +1,7 @@
 {
   config,
   pkgs,
-  nixpkgsUnstable,
+  pkgsUnstable,
   inputs,
   ...
 }: {
@@ -43,7 +43,7 @@
     #  into ~/.local/share/zed/languages/ (especially a JSON LSP for editing Zed's settings.json) and fails to do that because of Nix.
     # Since I started with zed-editor-fhs I got these files in my home directory, and after that the regular `zed-editor` was fine (i.e. I got lucky :))
     # See:   https://github.com/NixOS/nixpkgs/issues/421750     and:   https://wiki.nixos.org/wiki/Zed#LSP_Support
-    nixpkgsUnstable.legacyPackages.x86_64-linux.zed-editor
+    pkgsUnstable.zed-editor
     nixd # Nix LSP
     alejandra # Nix formatter
     (python313.withPackages (
