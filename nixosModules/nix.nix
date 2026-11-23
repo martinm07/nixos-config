@@ -24,6 +24,7 @@
 
   nixpkgs.config.allowUnfreePredicate = pkg:
     builtins.elem (lib.getName pkg) config.myc.unfreePackages;
+  nixpkgs.config.allowUnfree = config.myc.allowUnfree;
 
   environment.systemPackages = with pkgs; [
     (writeShellScriptBin "nh-os-switch" ''

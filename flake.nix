@@ -54,6 +54,7 @@
             config = {
               allowUnfreePredicate = pkg:
                 builtins.elem (nixpkgs.lib.getName pkg) config.myc.unfreePackages;
+              allowUnfree = config.myc.allowUnfree;
             };
           };
         })
@@ -82,6 +83,7 @@
             config = {
               allowUnfreePredicate = pkg:
                 builtins.elem (nixpkgs.lib.getName pkg) config.myc.unfreePackages;
+              allowUnfree = config.myc.allowUnfree;
             };
           };
         })

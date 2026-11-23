@@ -9,6 +9,7 @@
     default = [];
     description = "Allowed unfree packages across nixpkgs and nixpkgsUnstable.";
   };
+  options.myc.allowUnfree = lib.mkEnableOption "Allows all unfree packages scross nixpkgs and nixpkgsUnstable";
 
   imports = [
     ../../nixosModules
@@ -47,22 +48,6 @@
       options iwlwifi uapsd_disable=1
     '';
 
-    # networking.interfaces.
-
-    # nixpkgs.config.allowUnfreePredicate = pkg:
-    #   builtins.elem (lib.getName pkg) [
-    #     "discord"
-    #     "spotify"
-    #     "steam"
-    #     "steam-unwrapped"
-    #     "obsidian"
-    #     "google-chrome"
-    #     "zoom-us"
-    #     "zoom"
-    #     "osu-lazer-bin"
-    #     "transcribe"
-    #   ];
-    # nixpkgs.config.allowUnfree = true;
     myc.unfreePackages = [
       "discord"
       "spotify"
@@ -75,11 +60,6 @@
       "osu-lazer-bin"
       "transcribe"
     ];
-
-    # nixpkgsUnstable.config.allowUnfreePredicate = pkg:
-    #   builtins.elem (lib.getName pkg) [
-    #     "spotify"
-    #   ];
 
     # Set your time zone.
     time.timeZone = "Europe/Dublin";
