@@ -1,7 +1,7 @@
 {
   config,
   pkgs,
-  nixpkgsUnstable,
+  pkgsUnstable,
   lib,
   ...
 }:
@@ -18,7 +18,7 @@ with lib; let
       '';
   });
 
-  tauonApp = pkgs.callPackage ../../apps/tauon-derivation.nix { };
+  tauonApp = pkgs.callPackage ../../apps/tauon-derivation.nix {};
 in {
   options.myc.audio = {
     enableLiveAudioMixing = lib.mkEnableOption "Enables low latency audio mixing and installs certain packages (qpwgraph, carla, calf)";
@@ -27,7 +27,7 @@ in {
   config = mkMerge [
     {
       environment.systemPackages = with pkgs; [
-        spotify
+        pkgsUnstable.spotify
         fatsort # Main use-case is sorting MP3 files on USB flash drives for CD players
         # nixpkgsUnstable.legacyPackages.x86_64-linux.tauon # Music player
         tauonApp

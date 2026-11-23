@@ -1,6 +1,7 @@
 {
   config,
   pkgs,
+  lib,
   ...
 }: {
   programs.nh = {
@@ -20,6 +21,9 @@
     # Includes packages that imperative DLLs (for example, downloaded by Zed extensions) are asking to have exist
     #  in the library path.
   ];
+
+  nixpkgs.config.allowUnfreePredicate = pkg:
+    builtins.elem (lib.getName pkg) config.myc.unfreePackages;
 
   environment.systemPackages = with pkgs; [
     (writeShellScriptBin "nh-os-switch" ''

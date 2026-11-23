@@ -30,6 +30,7 @@
     dolphin-overlay,
     ...
   } @ inputs: let
+    system = "x86_64-linux";
   in {
     nixosConfigurations.dm01 = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
@@ -46,6 +47,16 @@
         }
 
         ./hosts/dm01/configuration.nix
+
+        ({config, ...}: {
+          _module.args.pkgsUnstable = import nixpkgsUnstable {
+            inherit system;
+            config = {
+              allowUnfreePredicate = pkg:
+                builtins.elem (nixpkgs.lib.getName pkg) config.myc.unfreePackages;
+            };
+          };
+        })
       ];
     };
 
@@ -64,6 +75,16 @@
         }
 
         ./hosts/m02/configuration.nix
+
+        ({config, ...}: {
+          _module.args.pkgsUnstable = import nixpkgsUnstable {
+            inherit system;
+            config = {
+              allowUnfreePredicate = pkg:
+                builtins.elem (nixpkgs.lib.getName pkg) config.myc.unfreePackages;
+            };
+          };
+        })
       ];
     };
   };
