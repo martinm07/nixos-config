@@ -50,8 +50,6 @@
       ps:
         with ps; [
           flask
-          flask-wtf
-          wtforms
           twilio
           regex
         ]

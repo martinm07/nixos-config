@@ -95,7 +95,6 @@
 
     ### THEME
     inputs.rose-pine-hyprcursor.packages.${pkgs.stdenv.hostPlatform.system}.default
-    paper-gtk-theme
     orchis-theme
     kdePackages.breeze-icons
     papirus-icon-theme

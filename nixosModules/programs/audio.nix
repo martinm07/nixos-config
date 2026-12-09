@@ -17,8 +17,7 @@ with lib; let
           $out/lib/carla/carla-bridge-lv2-gtk2
       '';
   });
-
-  tauonApp = pkgs.callPackage ../../apps/tauon-derivation.nix {};
+  # tauonApp = pkgs.callPackage ../../apps/tauon-derivation.nix {};
 in {
   options.myc.audio = {
     enableLiveAudioMixing = lib.mkEnableOption "Enables low latency audio mixing and installs certain packages (qpwgraph, carla, calf)";
@@ -30,7 +29,8 @@ in {
         pkgsUnstable.spotify
         fatsort # Main use-case is sorting MP3 files on USB flash drives for CD players
         # pkgsUnstable.tauon # Music player
-        tauonApp
+        # tauonApp
+        pkgsUnstable.tauon
         puddletag # For adding metadata ("tags") to MP3/audio files (like title, album, cover art, etc.), supporting automatic patterns from the filenames
         musescore # Music notation
         transcribe # Music transcription

@@ -33,6 +33,14 @@ hl.monitor({
 -- Add programatically generated config setting an env variable
 require("gpu")
 
+-- https://claude.ai/share/134b0912-f2c9-4329-972d-71207d54dd13
+-- https://gitlab.archlinux.org/archlinux/packaging/packages/xdg-desktop-portal/-/work_items/4
+--  --> https://github.com/flatpak/xdg-desktop-portal/pull/2027
+hl.on("hyprland.start", function()
+  hl.exec_cmd(
+    "dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP && systemctl --user start hyprland-session.target")
+end)
+
 ---------------------
 ---- MY PROGRAMS ----
 ---------------------
@@ -140,7 +148,7 @@ hl.config({
       enabled      = true,
       range        = 4,
       render_power = 3,
-      color        = 0xee1a1a1a,
+      color        = "0xee1a1a1a",
     },
 
     blur             = {

@@ -50,6 +50,7 @@
 
     myc.unfreePackages = [
       "discord"
+      "discord-unwrapped"
       "spotify"
       "steam"
       "steam-unwrapped"
