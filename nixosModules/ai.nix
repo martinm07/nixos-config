@@ -47,51 +47,20 @@ in {
         # package = (pkgs.llama-cpp.override { cudaSupport = true; })
         package = pkgsUnstable.llama-cpp-vulkan;
 
-        #         extraFlags = [
-        #           # 262144 / 2 = 131071 (2^17) i.e. 128k token window size per slot, given there are two slots (--parallel 2)
-        #           "--ctx-size"
-        #           "262144"
-        #
-        #           "--n-gpu-layers"
-        #           "99"
-        #
-        #           "--no-kv-unified"
-        #
-        #           "--parallel"
-        #           "2"
-        #           # Flash attention is an "algorithm to make training/inference faster" (default 'auto')
-        #           "--flash-attn"
-        #           "on"
-        #           # Data type for the KV cache (default 'f16')
-        #           "--cache-type-k"
-        #           "q8_0"
-        #
-        #           "--cache-type-v"
-        #           "q8_0"
-        #           # Physics maximum batch size (buffer during inference; lower to save VRAM) (default '512')
-        #           "--ubatch-size"
-        #           "512"
-        #           # Whether to use Jinja templating
-        #           "--jinja"
-        #
-        #           "--no-mmproj"
-        #
-        #           "-dev"
-        #           "Vulkan1"
-        #
-        #           "-sm"
-        #           "none"
-        #         ];
-
         settings = {
+          # 262144 / 2 = 131071 (2^17) i.e. 128k token window size per slot, given there are two slots (--parallel 2)
           ctx-size = 262144;
           n-gpu-layers = 99;
           no-kv-unified = true;
           parallel = 2;
+          # Flash attention is an "algorithm to make training/inference faster" (default 'auto')
           flash-attn = "on";
+          # Data type for the KV cache (default 'f16')
           cache-type-k = "q8_0";
           cache-type-v = "q8_0";
+          # Physics maximum batch size (buffer during inference; lower to save VRAM) (default '512')
           ubatch-size = 512;
+          # Whether to use Jinja templating
           jinja = true;
           no-mmproj = true;
           device = "Vulkan1";
@@ -112,8 +81,7 @@ in {
           };
 
           "ISTA-DASLab-Qwen4-35B-A3B" = {
-            hf-repo = "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF";
-            hf-file = "Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf";
+            hf-repo = "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF:IQ3_XXS";
             alias = "ISTA-DASLab/Qwen4-35B-A3B";
 
             temp = 1.0;
@@ -122,78 +90,6 @@ in {
             min-p = 0.0;
           };
         };
-
-        # Takes care of downloading if model not present
-        # modelsPreset = {
-        # # Requires 8GB VRAM
-        # "LFM2.5-8B-A1B" = {
-        #   hf-repo = "unsloth/LFM2.5-8B-A1B-GGUF";
-        #   hf-file = "LFM2.5-8B-A1B-UD-Q4_K_XL.gguf";
-        #   alias = "unsloth/LFM2.5-8B-A1B-GGUF";
-        #   temp = "0.2";
-        #   repeat-penalty = "1.05";
-        #   top-k = "80";
-        # };
-        # # Requires 56GB VRAM
-        # "Qwen3-Coder-Next" = {
-        #   hf-repo = "unsloth/Qwen3-Coder-Next-GGUF";
-        #   hf-file = "Qwen3-Coder-Next-UD-Q4_K_XL.gguf";
-        #   alias = "unsloth/Qwen3-Coder-Next";
-        #   temp = "1.0";
-        #   top-p = "0.95";
-        #   top-k = "40";
-        # };
-        # "Qwen3.8-27B-(DavidAU)" = {
-        #   hf-repo = "DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP-GGUF";
-        #   hf-file = "Qwen3.8-27B-TurboFCFusion-735-882-Here-Uncen-NEO-CODER-MAX-MTP-Q4_K_M.gguf";
-        #   alias="DavidAU/Qwen3.8-27B-(DavidAU)";
-
-        # };
-
-        #           "Swift-1.5-Qwen3.8-27B" = {
-        #             hf-repo = "ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF";
-        #             hf-file = "Swift-1.5-Qwen3.8-27B-GSQ-RCO-IQ3_S-mtp.gguf";
-        #             alias = "ukisai/Qwen3.8-27B";
-        #
-        #             # ctx-size = 135000;
-        #
-        #             temp = 1.0;
-        #             top-p = 0.95;
-        #             top-k = 20;
-        #             min-p = 0.0;
-        #           };
-        #
-        #           "ISTA-DASLab-Qwen4-35B-A3B" = {
-        #             hf-repo = "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF";
-        #             hf-file = "Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf";
-        #             alias = "ISTA-DASLab/Qwen4-35B-A3B";
-        #
-        #             temp = 1.0;
-        #             top-p = 0.95;
-        #             top-k = 20;
-        #             min-p = 0.0;
-        #           };
-
-        # "Qwen3.8-27B" = {
-        #   hf-repo = "unsloth/Qwen3.8-27B-GGUF";
-        #   hf-file = "Qwen3.8-27B-UD-Q4_K_M.gguf";
-        #   alias = "unsloth/Qwen3.8-27B";
-
-        #   # ctx-size = 135000;
-
-        #   temp = 1.0;
-        #   top-p = 0.95;
-        #   top-k = 20;
-        #   min-p = 0.0;
-        #   # Default (other options are "medium" and "low"; https://unsloth.ai/docs/models/qwen3.8#thinking--preserve-thinking)
-        #   # chat-template-kwargs = {
-        #   #   reasoning_effort = "xhigh";
-        #   #   preserve_thinking = true;
-        #   # };
-
-        #   chat-template-kwargs = ''{"reasoning_effort": "xhigh", "preserve_thinking": true}'';
-        # };
-        # };
       };
 
       environment.systemPackages = [pkgsUnstable.pkgs.llama-cpp-vulkan];
