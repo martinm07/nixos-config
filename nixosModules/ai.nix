@@ -80,15 +80,15 @@ in {
             min-p = 0.0;
           };
 
-          "ISTA-DASLab-Qwen4-35B-A3B" = {
-            hf-repo = "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF:IQ3_XXS";
-            alias = "ISTA-DASLab/Qwen4-35B-A3B";
-
-            temp = 1.0;
-            top-p = 0.95;
-            top-k = 20;
-            min-p = 0.0;
-          };
+          # "ISTA-DASLab-Qwen4-35B-A3B" = {
+          #   hf-repo = "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF:IQ3_XXS";
+          #   alias = "ISTA-DASLab/Qwen4-35B-A3B";
+          #
+          #   temp = 1.0;
+          #   top-p = 0.95;
+          #   top-k = 20;
+          #   min-p = 0.0;
+          # };
         };
       };
 
