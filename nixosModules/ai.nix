@@ -41,18 +41,22 @@ in {
     })
 
     (mkIf cfg.enableLLamaCpp {
-      services.llama-cpp = {
+      services.llama-cpp = let
+        qwen4-ngram = pkgsUnstable.fetchurl {
+          url = "https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF/resolve/main/ngram/Qwen4-35B-A3B-ngram-BF16.gguf";
+          hash = "sha256-esrFnMG8YNcCuFy5m+6B+ZEqARuR5gUfg2r11F9wrUk=";
+        };
+      in {
         enable = true;
         # package = pkgs.llama-cpp-vulkan;
         # package = (pkgs.llama-cpp.override { cudaSupport = true; })
         package = pkgsUnstable.llama-cpp-vulkan;
 
         settings = {
-          # 262144 / 2 = 131071 (2^17) i.e. 128k token window size per slot, given there are two slots (--parallel 2)
-          ctx-size = 262144;
           n-gpu-layers = 99;
-          no-kv-unified = true;
-          parallel = 2;
+          # no-kv-unified = true;
+          # parallel = 2;
+          models-max = 1;
           # Flash attention is an "algorithm to make training/inference faster" (default 'auto')
           flash-attn = "on";
           # Data type for the KV cache (default 'f16')
@@ -78,21 +82,28 @@ in {
             top-p = 0.95;
             top-k = 20;
             min-p = 0.0;
+
+            # 262144 / 2 = 131071 (2^17) i.e. 128k token window size per slot, given there are two slots (--parallel 2)
+            # ctx-size = 262144;
           };
 
-          # "ISTA-DASLab-Qwen4-35B-A3B" = {
-          #   hf-repo = "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF:IQ3_XXS";
-          #   alias = "ISTA-DASLab/Qwen4-35B-A3B";
-          #
-          #   temp = 1.0;
-          #   top-p = 0.95;
-          #   top-k = 20;
-          #   min-p = 0.0;
-          # };
+          "ISTA-DASLab-Qwen4-35B-A3B" = {
+            hf-repo = "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF:IQ3_XXS";
+            alias = "ISTA-DASLab/Qwen4-35B-A3B";
+
+            ple = "${qwen4-ngram}";
+            spec-type = "draft-mtp";
+            spec-draft-n-max = 3;
+
+            temp = 1.0;
+            top-p = 0.95;
+            top-k = 20;
+            min-p = 0.0;
+          };
         };
       };
 
-      environment.systemPackages = [pkgsUnstable.pkgs.llama-cpp-vulkan];
+      environment.systemPackages = [pkgsUnstable.llama-cpp-vulkan];
     })
 
     (mkIf cfg.iGPUDisplay {
