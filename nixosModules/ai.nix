@@ -80,6 +80,10 @@ in {
 
         # Takes care of downloading if model not present
         settings.models-preset = (pkgs.formats.ini {}).generate "models-preset.ini" {
+          "*" = {
+            dedup-cache-models = true;
+          };
+
           "Swift-1.5-Qwen3.8-27B" = {
             hf-repo = "ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF";
             hf-file = "Swift-1.5-Qwen3.8-27B-GSQ-RCO-IQ3_S-mtp.gguf";
