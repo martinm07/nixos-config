@@ -476,6 +476,14 @@ hl.window_rule({
   size = { "(monitor_w*0.25)", "(monitor_h*0.9)" }
 })
 
+-- Qalculate
+hl.window_rule({
+  name = "daily-you-window",
+  match = { class = "qalculate-gtk" },
+  float = true,
+  size = { "(monitor_w*0.25)", "(monitor_h*0.9)" }
+})
+
 -------------
 
 -- Hyprland-run windowrule
