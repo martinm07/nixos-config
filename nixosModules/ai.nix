@@ -42,9 +42,13 @@ in {
 
     (mkIf cfg.enableLLamaCpp {
       services.llama-cpp = let
-        qwen4-ngram = pkgsUnstable.fetchurl {
+        qwen4-ngram = pkgs.fetchurl {
           url = "https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF/resolve/main/ngram/Qwen4-35B-A3B-ngram-BF16.gguf";
           hash = "sha256-esrFnMG8YNcCuFy5m+6B+ZEqARuR5gUfg2r11F9wrUk=";
+        };
+        qwen4-multilingual-lora = pkgs.fetchurl {
+          url = "https://huggingface.co/LPFchan/Qwen4-35B-A3B-Multilingual-Fix-LoRA/resolve/main/qwen4-35b-a3b-multilingual-fix.gguf";
+          hash = "sha256-sSb3s5zpCcqrNLqauetetdadNgu9VvU2cyb0nkiXlVQ=";
         };
       in {
         enable = true;
@@ -97,6 +101,8 @@ in {
             ple = "${qwen4-ngram}";
             spec-type = "draft-mtp";
             spec-draft-n-max = 3;
+
+            lora = "${qwen4-multilingual-lora}";
 
             temp = 1.0;
             top-p = 0.95;
