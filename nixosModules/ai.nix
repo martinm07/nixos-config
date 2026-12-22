@@ -92,7 +92,7 @@ in {
 
           "ISTA-DASLab-Qwen4-35B-A3B" = {
             hf-repo = "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF:IQ3_XXS";
-            alias = "ISTA-DASLab/Qwen4-35B-A3B";
+            alias = "ISTA-DASLab/Qwen4";
 
             ple = "${qwen4-ngram}";
             spec-type = "draft-mtp";
@@ -101,6 +101,15 @@ in {
             temp = 1.0;
             top-p = 0.95;
             top-k = 20;
+            min-p = 0.0;
+          };
+
+          "Gemma-4" = {
+            hf-repo = "google/gemma-4-26B-A4B-it-qat-q4_0-gguf:Q4_0";
+
+            temp = 1.0;
+            top-p = 0.95;
+            top-k = 64;
             min-p = 0.0;
           };
         };
