@@ -53,6 +53,9 @@ in {
         package = pkgsUnstable.llama-cpp-vulkan;
 
         settings = {
+          host = "0.0.0.0";
+          port = 9931;
+
           n-gpu-layers = 99;
           # no-kv-unified = true;
           # parallel = 2;
