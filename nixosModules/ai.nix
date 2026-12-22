@@ -105,7 +105,10 @@ in {
           };
 
           "Gemma-4" = {
-            hf-repo = "google/gemma-4-26B-A4B-it-qat-q4_0-gguf:Q4_0";
+            hf-repo = "google/gemma-4-26B-A4B-it-qat-q4_0-gguf";
+            # hf-repo = "google/gemma-4-26B-A4B-it-qat-q4_0-gguf:Q4_0";
+            hf-file = "gemma-4-26B_q4_0-it.gguf";
+            # alias = "google/gemma-4";
 
             temp = 1.0;
             top-p = 0.95;
