@@ -57,6 +57,7 @@
     uv
     nodejs
     deno # Deno is useful for having native TS support for writing basic scripts in TS (which I'm more used to compared to Python, for instance).
+    tmux
 
     jujutsu
     inputs.hunk.packages.${pkgs.stdenv.hostPlatform.system}.default
