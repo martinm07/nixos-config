@@ -50,7 +50,9 @@ local terminal       = "kitty"
 local fileManager    = "dolphin"
 local menu           = "rofi -show drun"
 
-local reload_ironbar = "ironbar reload"
+-- Status bar switching via barctl.sh (ironbar <-> AGS), see the script header.
+-- SUPER + R reloads the running bar; SUPER + SHIFT + B toggles between them.
+local barctl         = "~/.config/system/config/hypr/barctl.sh"
 local snip           = "snip"
 
 
@@ -66,7 +68,7 @@ local snip           = "snip"
 hl.on("hyprland.start", function()
   hl.exec_cmd("systemctl --user start hyprpolkitagent")
   hl.exec_cmd("otd-daemon") -- OpenTabletDriver
-  hl.exec_cmd("ironbar")
+  hl.exec_cmd(barctl .. " start")
   hl.exec_cmd("wpaperd --config ~/.config/system/config/hypr/wpaperd.conf")
 
   hl.exec_cmd("hypridle")
@@ -321,7 +323,8 @@ hl.bind(mainMod .. " + M",
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(easyMod .. " + SPACE", hl.dsp.exec_cmd(menu))
-hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(reload_ironbar))
+hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(barctl .. " reload"))
+hl.bind(mainMod .. " + SHIFT + B", hl.dsp.exec_cmd(barctl .. " toggle"))
 hl.bind(mainMod .. " + S", hl.dsp.exec_cmd(snip))
 
 -- Move focus with mainMod + arrow keys

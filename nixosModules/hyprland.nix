@@ -52,6 +52,9 @@
   environment.systemPackages = with pkgs; [
     ### ESSENTIAL DESKTOP FEATURES
     pkgsUnstable.ironbar # Status bar
+    # Alternative status bar (AGS). Switch at runtime with config/hypr/barctl.sh
+    # (SUPER+SHIFT+B); agsFull bundles the AGS CLI plus every Astal library.
+    inputs.ags.packages.${pkgs.stdenv.hostPlatform.system}.agsFull
     wpaperd # Wallpaper manager
     swaynotificationcenter # SwayNC (notification manager that should also work with Hyprland)
     libnotify # Package that dunst depends on (TODO: Does SwayNC depend on it?)

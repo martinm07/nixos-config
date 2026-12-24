@@ -1,0 +1,124 @@
+// Ported from the ironbar style.css palette (~/.config/system/config/ironbar/style.css):
+//   color_bg       alpha(#2d2d2d, 0.8)  -> rgba(45, 45, 45, 0.8)
+//   color_bg_dark  alpha(#1c1c1c, 0.8)  -> rgba(28, 28, 28, 0.8)
+//   color_border   alpha(#424242, 0.8)  -> rgba(66, 66, 66, 0.8)
+//   color_text     #ffdbd0
+//   active border  #6699cc (used inline for the focused workspace markup)
+
+$bg: rgba(45, 45, 45, 0.8);
+$bg-dark: rgba(28, 28, 28, 0.8);
+$border: rgba(66, 66, 66, 0.8);
+$text: #ffdbd0;
+$accent: #6699cc;
+
+// Window transparency. (If the class prop on the window isn't honored this
+// simply won't match; .bar-root below still styles the bar, and since bar-root
+// fills the window the window background is never visible anyway.)
+window.bar {
+  background-color: transparent;
+}
+
+// The visible bar. Font/color/background live here so they apply even if the
+// window class isn't honored; GTK font & color properties inherit to children.
+.bar-root {
+  background-color: $bg;
+  min-height: 42px; // ironbar height = 42
+  color: $text;
+  font-family: "JetBrainsMono Nerd Font", monospace;
+  font-size: 16px;
+}
+
+.bar .bar-start,
+.bar .bar-center,
+.bar .bar-end {
+  padding: 0 8px;
+}
+
+// Flat buttons, like the ironbar CSS overrides
+button,
+menubutton {
+  background-color: transparent;
+  background-image: none;
+  border: none;
+  border-radius: 6px;
+  box-shadow: none;
+  min-height: 0;
+  min-width: 0;
+  margin: 2px;
+  padding: 4px 8px;
+  color: $text;
+}
+
+button:hover,
+menubutton:hover {
+  background-color: $bg-dark;
+}
+
+label {
+  color: $text;
+}
+
+// Popups (power menu, settings menu, volume, clock)
+popover {
+  background-color: $bg;
+  border: 1px solid $border;
+  border-radius: 8px;
+}
+
+.popup-header {
+  font-size: 1.5em;
+  font-weight: bold;
+  border-bottom: 1px solid $text;
+  padding-bottom: 4px;
+  margin-bottom: 4px;
+}
+
+// Power menu
+.power-btn-icon {
+  font-size: 2em;
+}
+
+.uptime {
+  font-style: italic;
+  margin-top: 8px;
+}
+
+// Workspaces
+.workspaces button {
+  min-width: 16px;
+}
+
+.ws-focused {
+  color: $accent;
+  font-weight: bold;
+}
+
+// Music
+.music-title,
+.music-artist {
+  margin-left: 6px;
+}
+
+// Sysinfo
+.sysinfo {
+  padding: 0 6px;
+}
+
+.sysinfo-item {
+  margin-left: 8px;
+}
+
+// Notifications badge (red circle, like the ironbar .count style)
+.notif-count {
+  background-color: #da373c;
+  color: white;
+  border-radius: 10px;
+  padding: 0 6px;
+  margin-left: 4px;
+  font-weight: bold;
+}
+
+// Tray
+.tray {
+  margin-left: 6px;
+}

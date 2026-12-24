@@ -17,6 +17,19 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # AGS status bar (alternative to ironbar). AGS/astal were removed from
+    # nixpkgs in 2026, so they come from the upstream flakes. The bar is
+    # managed by config/hypr/barctl.sh (SUPER+SHIFT+B toggles at runtime).
+    ags = {
+      url = "github:aylur/ags";
+      inputs.nixpkgs.follows = "nixpkgsUnstable";
+      inputs.astal.follows = "astal";
+    };
+    astal = {
+      url = "github:aylur/astal";
+      inputs.nixpkgs.follows = "nixpkgsUnstable";
+    };
+
     hunk = {
       url = "github:modem-dev/hunk";
       inputs.nixpkgs.follows = "nixpkgs";
